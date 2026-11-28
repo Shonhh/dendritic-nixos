@@ -5,17 +5,23 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let
       cfg = config.mySystem.apps.zed;
+
+      navigationBindings = {
+        "space f f" = "file_finder::Toggle";
+        "space f g" = "project_search::SearchInNew";
+        "space f e" = "project_panel::ToggleFocus";
+        "space e" = "workspace::ToggleRightDock";
+        "space space" = "command_palette::Toggle";
+      };
     in
     {
       options.mySystem.apps.zed.enable = lib.mkEnableOption "Zed Editor";
 
       config = lib.mkIf cfg.enable {
-
         home-manager.users.shonh = {
           stylix.targets.zed.colors.enable = true;
 
@@ -23,61 +29,34 @@
             enable = true;
 
             extensions = [
-              "HTML"
-              "TOML"
-              "Git Firefly"
-              "Java"
-              "Nix"
               "Colored Zed Icons Theme"
-              "Gruvbox Baby"
+              "CSV"
+              "Git Firefly"
+              "HTML"
+              "Java"
+              "Lua"
               "Make"
+              "Markdown Oxide"
+              "Nix"
+              "TOML"
             ];
 
             userSettings = {
+              soft_wrap = "prefer_line";
               show_wrap_guides = true;
-              terminal = {
-                font-family = "${config.stylix.fonts.monospace.name}";
-              };
+              tab_size = 4;
+              cli_default_open_behavior = "existing_window";
 
-              languages = {
-                Nix = {
-                  language_servers = [
-                    "nixd"
-                    "!nil"
-                  ];
-                  formatter = {
-                    external = {
-                      command = "nixfmt";
-                    };
-                  };
-                };
-              };
+              vim_mode = true;
+              vim.toggle_relative_line_numbers = false;
+              relative_line_numbers = "enabled";
 
-              telemetry = {
-                diagnostics = false;
-                metrics = false;
-              };
+              collaboration_panel.dock = "left";
+              git_panel.dock = "left";
 
-              lsp = {
-                clangd = {
-                  binary = {
-                    arguments = [
-                      "-j=2"
-                      "--pch-storage=memory"
-                      "--query-driver=/usr/bin/gcc"
-                    ];
-                  };
-                };
-              };
-
-              agent = {
+              outline_panel = {
                 dock = "left";
-              };
-
-              title_bar = {
-                show_sign_in = false;
-                show_user_picture = false;
-                show_branch_icon = false;
+                button = true;
               };
 
               project_panel = {
@@ -85,44 +64,136 @@
                 button = true;
               };
 
-              diagnostics = {
-                inline = {
-                  enable = true;
+              languages = {
+                C = {
+                  prettier.allowed = false;
+                  inlay_hints.enabled = false;
+                };
+
+                Nix = {
+                  formatter.external.command = "nixfmt";
+                  language_servers = [
+                    "nixd"
+                    "!nil"
+                  ];
                 };
               };
 
+              ssh_connections = [
+                {
+                  host = "grape-nuts.cs.utexas.edu";
+                  args = [ ];
+                  projects = map (path: { paths = [ path ]; }) [
+                    "/u/shonh"
+                    "/u/shonh/ci-lab-Shonhh"
+                    "/u/shonh/mm-lab-Shonhh"
+                    "/u/shonh/pintos"
+                    "/u/shonh/project-1/./"
+                    "/u/shonh/project-2"
+                    "/u/shonh/project-3"
+                    "/u/shonh/scratchpad"
+                    "/u/shonh/se-lab-slab"
+                    "/u/shonh/shared-repo-round1-Shonhh"
+                    "/u/shonh/shell_project"
+                    "/u/shonh/thread_race"
+                  ];
+                }
+                {
+                  host = "grape-nuts.cs.utexas.edu";
+                  username = "shonh";
+                  args = [ ];
+                  projects = [ ];
+                }
+              ];
+
+              edit_predictions.mode = "eager";
+
+              window_decorations = "client";
+              use_system_window_tabs = false;
+              bottom_dock_layout = "contained";
+
+              tab_bar = {
+                show = true;
+                show_nav_history_buttons = false;
+                show_tab_bar_buttons = false;
+              };
+
+              tabs = {
+                git_status = false;
+                file_icons = false;
+              };
+
+              title_bar = {
+                show_sign_in = false;
+                show_user_picture = false;
+              };
+
+              terminal = {
+                shell = "system";
+                button = true;
+                font_family = config.stylix.fonts.monospace.name;
+              };
+
+              status_bar = {
+                cursor_position_button = true;
+                active_language_button = true;
+              };
+
+              diagnostics.inline.enabled = true;
+              prettier.allowed = false;
               colorize_brackets = true;
-              inlay_hints = {
-                enabled = false;
-              };
-
-              relative_line_numbers = "enabled";
-              sticky_scroll = {
-                enabled = true;
-              };
-
-              use_system_prompts = true;
-              use_system_path_prompts = true;
+              inlay_hints.enabled = false;
 
               indent_guides = {
                 background_coloring = "disabled";
                 coloring = "indent_aware";
               };
 
+              toolbar = {
+                agent_review = false;
+                code_actions = false;
+                quick_actions = true;
+                breadcrumbs = true;
+              };
+
               minimap = {
+                max_width_columns = 100;
                 thumb = "always";
                 show = "auto";
               };
 
-              vim-mode = true;
+              scrollbar.axes = {
+                horizontal = true;
+                vertical = true;
+              };
+
+              sticky_scroll.enabled = false;
+              autosave = "off";
+              buffer_line_height = "comfortable";
+              use_system_prompts = true;
+              use_system_path_prompts = true;
+
+              telemetry = {
+                diagnostics = false;
+                metrics = false;
+              };
 
               icon_theme = "Colored Zed Icons Theme Dark";
+              buffer_font_family = config.stylix.fonts.monospace.name;
+              buffer_font_size = lib.mkForce 16.0;
+              ui_font_family = config.stylix.fonts.sansSerif.name;
+              ui_font_size = lib.mkForce 16.0;
 
-              buffer_font_family = "${config.stylix.fonts.monospace.name}";
-              buffer_font_size = lib.mkDefault 15.0;
+              lsp.clangd.binary.arguments = [
+                "-j=2"
+                "--pch-storage=memory"
+                "--query-driver=/usr/bin/gcc"
+              ];
 
-              ui_font_family = "${config.stylix.fonts.sansSerif.name}";
-              ui_font_size = lib.mkDefault 15.0;
+              which_key = {
+                enabled = true;
+                delay_ms = 400;
+              };
 
               theme_overrides =
                 let
@@ -168,37 +239,31 @@
                       "base0F"
                     ] (name: brighten palette.${name});
 
-                  # Derive a darker editor background from the current palette.
                   darken =
                     hex:
                     "#"
-                    +
-                      lib.concatMapStrings
-                        (
-                          offset:
-                          let
-                            channel = lib.fromHexString (builtins.substring offset 2 hex);
-                            shaded = lib.toHexString (builtins.floor (channel * 0.60));
-                          in
-                          lib.fixedWidthString 2 "0" shaded
-                        )
-                        [
-                          0
-                          2
-                          4
-                        ];
+                    + lib.concatMapStrings
+                      (
+                        offset:
+                        let
+                          channel = lib.fromHexString (builtins.substring offset 2 hex);
+                          shaded = lib.toHexString (builtins.floor (channel * 0.60));
+                        in
+                        lib.fixedWidthString 2 "0" shaded
+                      )
+                      [ 0 2 4 ];
 
-                  editorBackground = if config.stylix.polarity == "dark" then darken palette.base00 else c.base00;
+                  editorBackground =
+                    if config.stylix.polarity == "dark" then darken palette.base00 else c.base00;
 
-                  uiBackground = editorBackground;
+                  uiSurface =
+                    if config.stylix.polarity == "dark" then darken palette.base01 else c.base01;
+
                   uiForeground = brighten palette.base05;
                   uiMuted = brighten palette.base04;
-
-                  uiSurface = if config.stylix.polarity == "dark" then darken palette.base01 else c.base01;
                 in
                 {
                   "Base16 ${palette.scheme-name}" = {
-                    # Window, sidebar, toolbar, and status bar.
                     "background" = editorBackground;
                     "panel.background" = editorBackground;
                     "title_bar.background" = editorBackground;
@@ -207,18 +272,15 @@
                     "status_bar.background" = editorBackground;
                     "tab_bar.background" = editorBackground;
 
-                    # Raised surfaces and inactive tabs.
                     "surface.background" = uiSurface;
                     "elevated_surface.background" = uiSurface;
                     "tab.inactive_background" = uiSurface;
                     "tab.active_background" = editorBackground;
 
-                    # Editor.
                     "editor.background" = editorBackground;
                     "editor.gutter.background" = editorBackground;
                     "editor.active_line.background" = uiSurface;
 
-                    # Interface foregrounds.
                     "text" = uiForeground;
                     "text.muted" = uiMuted;
                     "text.placeholder" = uiMuted;
@@ -229,14 +291,11 @@
                     "icon.placeholder" = uiMuted;
                     "icon.accent" = c.base0D;
 
-                    # Git status colors, using the already-brightened Stylix accents.
                     "modified" = c.base0A;
                     "created" = c.base0B;
                     "deleted" = c.base08;
                     "renamed" = c.base0D;
                     "conflict" = c.base09;
-
-                    # Files excluded by Git remain secondary, but more readable.
                     "ignored" = uiMuted;
                     "hidden" = uiMuted;
 
@@ -305,6 +364,7 @@
                 command = "make run";
                 cwd = "$ZED_WORKTREE_ROOT";
                 use_new_terminal = false;
+                allow_concurrent_runs = false;
                 reveal = "always";
               }
             ];
@@ -316,6 +376,29 @@
                   "ctrl-n" = "task::Spawn";
                   "ctrl-alt-n" = "task::Rerun";
                 };
+              }
+              {
+                context = "vim_mode == normal && !menu";
+                bindings = navigationBindings // {
+                  "space" = null;
+                  "space f b" = "tab_switcher::Toggle";
+                  "space w" = "workspace::Save";
+                  "space g g" = "git_panel::ToggleFocus";    # Open or focus the Git panel
+                  "space g d" = "git::Diff";                # Review project changes
+                  "space g a" = "git::StageAll";            # Stage all changes in the active repo
+                  "space g u" = "git::UnstageAll";          # Unstage without discarding edits
+                  "space g c" = "git::ExpandCommitEditor";  # Open the commit message editor
+                  "space g f" = "git::Fetch";
+                  "space g l" = "git::Pull";
+                  "space g p" = "git::Push";
+                  "space t t" = "terminal_panel::ToggleFocus";
+                  "space t r" = "task::Spawn";
+                  "space t l" = "task::Rerun";
+                };
+              }
+              {
+                context = "EmptyPane && !menu";
+                bindings = navigationBindings;
               }
             ];
           };
