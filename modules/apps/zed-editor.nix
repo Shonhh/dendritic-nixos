@@ -242,22 +242,25 @@
                   darken =
                     hex:
                     "#"
-                    + lib.concatMapStrings
-                      (
-                        offset:
-                        let
-                          channel = lib.fromHexString (builtins.substring offset 2 hex);
-                          shaded = lib.toHexString (builtins.floor (channel * 0.60));
-                        in
-                        lib.fixedWidthString 2 "0" shaded
-                      )
-                      [ 0 2 4 ];
+                    +
+                      lib.concatMapStrings
+                        (
+                          offset:
+                          let
+                            channel = lib.fromHexString (builtins.substring offset 2 hex);
+                            shaded = lib.toHexString (builtins.floor (channel * 0.60));
+                          in
+                          lib.fixedWidthString 2 "0" shaded
+                        )
+                        [
+                          0
+                          2
+                          4
+                        ];
 
-                  editorBackground =
-                    if config.stylix.polarity == "dark" then darken palette.base00 else c.base00;
+                  editorBackground = if config.stylix.polarity == "dark" then darken palette.base00 else c.base00;
 
-                  uiSurface =
-                    if config.stylix.polarity == "dark" then darken palette.base01 else c.base01;
+                  uiSurface = if config.stylix.polarity == "dark" then darken palette.base01 else c.base01;
 
                   uiForeground = brighten palette.base05;
                   uiMuted = brighten palette.base04;
@@ -383,11 +386,11 @@
                   "space" = null;
                   "space f b" = "tab_switcher::Toggle";
                   "space w" = "workspace::Save";
-                  "space g g" = "git_panel::ToggleFocus";    # Open or focus the Git panel
-                  "space g d" = "git::Diff";                # Review project changes
-                  "space g a" = "git::StageAll";            # Stage all changes in the active repo
-                  "space g u" = "git::UnstageAll";          # Unstage without discarding edits
-                  "space g c" = "git::ExpandCommitEditor";  # Open the commit message editor
+                  "space g g" = "git_panel::ToggleFocus"; # Open or focus the Git panel
+                  "space g d" = "git::Diff"; # Review project changes
+                  "space g a" = "git::StageAll"; # Stage all changes in the active repo
+                  "space g u" = "git::UnstageAll"; # Unstage without discarding edits
+                  "space g c" = "git::ExpandCommitEditor"; # Open the commit message editor
                   "space g f" = "git::Fetch";
                   "space g l" = "git::Pull";
                   "space g p" = "git::Push";
