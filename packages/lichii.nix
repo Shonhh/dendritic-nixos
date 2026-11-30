@@ -2,11 +2,11 @@
 
 let
   pname = "lichii";
-  version = "build-75";
+  version = "build-410";
 
   src = pkgs.fetchurl {
     url = "https://github.com/zortos293/Lichii/releases/download/${version}/lichii-linux-x86_64-pgo.AppImage";
-    hash = "sha256-dFmlDb8WQY5rXTyrYecKhuYOTX1HkoO90/guADWHVH8=";
+    hash = "sha256-HQAUyFh1nccKu1XL0UCf0X0JwJFDA+YTjvHq65lJgYU=";
   };
 
   contents =
