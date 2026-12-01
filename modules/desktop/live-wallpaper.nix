@@ -67,7 +67,10 @@
           };
 
           # Keep Hyprpaper as the default at login.
-          systemd.user.services.linux-wallpaperengine.Install.WantedBy = lib.mkForce [ ];
+          systemd.user.services.linux-wallpaperengine = {
+            Install.WantedBy = lib.mkForce [ ];
+            Service.Environment = [ "XDG_SESSION_TYPE=wayland" ];
+          };
         };
       };
     };
