@@ -20,11 +20,7 @@
 
         boot.plymouth = {
           enable = true;
-          theme = "connect";
-
-          themePackages = [
-            pkgs.adi1090x-plymouth-themes
-          ];
+          theme = "bgrt";
         };
       };
     };

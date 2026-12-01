@@ -65,8 +65,11 @@ in
           workstation.enable = true;
           gaming.enable = true;
         };
-        system.limine.enable = true;
-        system.quiet-boot.enable = true;
+
+        system = {
+          limine.enable = true;
+          quiet-boot.enable = true;
+        };
 
         # Hardware-specific modules
         hardware.nvidia = {
