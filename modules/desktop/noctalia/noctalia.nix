@@ -63,6 +63,7 @@
               systemd.enable = true;
 
               settings = {
+                plugins.enabled = [ "kenn/keybind-cheatsheet "];
                 bar.default.start = [
                   "control-center"
                   "left-gap"

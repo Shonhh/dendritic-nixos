@@ -107,7 +107,7 @@ in
             };
           };
 
-          stylix.wallpaper = inputs.self + "/wallpapers/gruvified-wallpaper3.png";
+          stylix.wallpaper = inputs.self + "/wallpapers/bulbs.jpg";
           liveWallpaper = {
             enable = true;
             assetsPath = "/mnt/shared/SteamLibrary/steamapps/common/wallpaper_engine/assets";

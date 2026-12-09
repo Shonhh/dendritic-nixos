@@ -111,6 +111,12 @@ in
   ${execBind "SUPER + ALT + F" (lib.getExe focusMode)}
   ${execBind "CTRL + ALT + W" commands.barToggle}
   ${execBind "SUPER + A" commands.launcher}
+  ${execBind "SUPER + TAB" "noctalia msg window-switcher"}
+  ${execBind "SUPER + F1" "noctalia msg panel-toggle kenn/keybind-cheatsheet:cheatsheet"}
+
+  hl.on("config.reloaded", function()
+      hl.exec_cmd("noctalia msg plugin kenn/keybind-cheatsheet:data all refresh")
+  end)
 
   hl.bind("XF86MonBrightnessUp",
       hl.dsp.exec_cmd(${lua commands.brightnessUp}),
