@@ -5,7 +5,7 @@
 
 let
   pname = "mkw-recomp";
-  version = "0.1.20";
+  version = "0.1.25";
 
   desktopItem = pkgs.makeDesktopItem {
     name = pname;
@@ -21,7 +21,7 @@ let
 
     src = pkgs.fetchurl {
       url = "https://github.com/adriadam10/mkw-recomp/releases/download/v${version}/mkw-recomp-${version}-x86_64.AppImage";
-      hash = "sha256-/Vq6E7jcVV2QIe/zj6NmJwVMZLY82570Q5RbGSwERzY=";
+      hash = "sha256-u5/LO1clV3i5iXogfog29NlnS2AJ/dFMQVmfsH+TMzU=";
     };
 
     extraPkgs = pkgs: [

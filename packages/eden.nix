@@ -2,13 +2,13 @@
 
 let
   pname = "eden-nightly";
-  version = "2026-11-29-ef22d01ad2";
-  release = "v1795995219.ef22d01ad2";
-  commit = "ef22d01ad2";
+  version = "2026-12-10-a5ddb07dd1";
+  release = "v1796886898.a5ddb07dd1";
+  commit = "a5ddb07dd1";
 
   src = pkgs.fetchurl {
     url = "https://nightly.eden-emu.dev/${release}/Eden-Linux-${commit}-amd64-clang-pgo.AppImage";
-    hash = "sha256-Othf0srNxsvw91oCk9TbjwzwrmezH0rnzEBgvIjcpv0=";
+    hash = "sha256-4tKGquPUXNlzKdSrwPstvH2ZBX3OacnX1Yx1ALxvTyg=";
   };
 
   contents =
