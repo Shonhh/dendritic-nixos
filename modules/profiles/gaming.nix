@@ -22,6 +22,7 @@
 
             # Mods
             r2modman.enable = lib.mkDefault true;
+            olympus.enable = lib.mkDefault true;
           };
         };
       };
