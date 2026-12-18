@@ -26,6 +26,8 @@
           })
           zenity
         ];
+        home-manager.users.shonh.home.file.".local/lib/libSDL3.so".source =
+          "${pkgs.sdl3.lib}/lib/libSDL3.so";
       };
     };
 }

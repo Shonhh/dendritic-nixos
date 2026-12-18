@@ -76,6 +76,11 @@
                   "media"
                 ]
                 ++ lib.optionals liveWallpaperEnabled [ "live-wallpaper" ];
+
+                brightness = {
+                  enable_ddcutil = true;
+                  sync_all_monitors = false;
+                };
               }
               // lib.optionalAttrs liveWallpaperEnabled {
                 widget.live-wallpaper = {

@@ -230,7 +230,6 @@
                 fixCodeblockGap.enable = true;
                 fixImagesQuality.enable = true;
                 fixSpotifyEmbeds.enable = true;
-                fixYoutubeEmbeds.enable = true;
                 # friendsSince.enable = true;
                 fullSearchContext.enable = true;
                 gameActivityToggle.enable = true;
@@ -270,7 +269,6 @@
                 validUser.enable = true;
                 volumeBooster.enable = true;
                 webScreenShareFixes.enable = true;
-                youtubeAdblock.enable = true;
               };
             };
           };
