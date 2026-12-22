@@ -8,7 +8,10 @@ let
   lua = lib.generators.toLua { };
 
   settings = {
-    render.direct_scanout = 0;
+    render = {
+      direct_scanout = 0;
+      cm_auto_hdr = 0;
+    };
 
     general = {
       gaps_in = 3;

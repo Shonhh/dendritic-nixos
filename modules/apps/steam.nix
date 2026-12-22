@@ -18,7 +18,10 @@
         programs = {
           steam = {
             enable = true;
-            gamescopeSession.enable = true;
+            gamescopeSession = {
+              enable = true;
+              args = [ "--hdr-enabled" ];
+            };
 
             remotePlay.openFirewall = true;
             dedicatedServer.openFirewall = true;
